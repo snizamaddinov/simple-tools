@@ -46,6 +46,11 @@ body {
     text-align: center;
 }
 
+.tool-icon {
+    margin-inline-end: 0.35em;
+    font-size: 0.9em;
+}
+
 .tool-card:hover {
     transform: translateY(-5px);
     background-color: #363636;
