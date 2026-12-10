@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fon Satış Hesaplayıcı</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="container">
+        <a class="back-link" href="../index.html">Tüm araçlar</a>
+        <header>
+            <h1>Fon satış hesaplayıcı</h1>
+            <p>Kesintilerden sonra ihtiyacınız olan tutar için ne kadar fon satmalısınız?</p>
+        </header>
+        <div class="calculator">
+            <section class="inputs" aria-label="Hesaplama bilgileri">
+                <label for="net-amount">İhtiyaç duyulan net tutar (TL)</label>
+                <input id="net-amount" type="text" inputmode="decimal" placeholder="Örn. 10.000,00" autocomplete="off" maxlength="24" aria-describedby="input-help error">
+                <label for="withholding">1.000 TL'lik fon satışında kesilecek stopaj tutarı (TL)</label>
+                <input id="withholding" type="text" inputmode="decimal" placeholder="Örn. 25,00" autocomplete="off" maxlength="24" aria-describedby="input-help error">
+                <p id="input-help" class="hint">Tutarları virgülle, en fazla iki ondalık basamakla girin. Stopaj tutarı 0,00 TL ile 999,99 TL arasında olmalıdır.</p>
+                <label class="transfer-option" for="include-transfer">
+                    <input id="include-transfer" type="checkbox">
+                    <span>Banka transfer ücretini dahil et</span>
+                </label>
+                <p class="hint">Garanti BBVA Mobil üzerinden başka bankaya tek bir IBAN transferi için standart FAST/EFT ücreti, %5 BSMV dahil hesaplanır. Ücret dilimi, ihtiyaç duyulan net tutara göre belirlenir.</p>
+                <p id="error" class="error" aria-live="polite"></p>
+            </section>
+            <section class="results" aria-label="Hesaplama sonucu" aria-live="polite" aria-atomic="true">
+                <p class="result-label">Gerekli fon satış tutarı</p>
+                <output id="sale-amount" class="sale-amount">—</output>
+                <p class="hint">Kuruş bazında yukarı yuvarlanır.</p>
+                <dl>
+                    <div><dt>Efektif stopaj oranı</dt><dd id="effective-rate">—</dd></div>
+                    <div><dt>Stopaj kesintisi</dt><dd id="tax-amount">—</dd></div>
+                    <div><dt>Transfer ücreti <small>(BSMV dahil)</small></dt><dd id="transfer-fee">—</dd></div>
+                    <div><dt>Toplam kesinti</dt><dd id="total-deductions">—</dd></div>
+                    <div class="net-result"><dt>Elde edilecek net tutar</dt><dd id="result-net">—</dd></div>
+                </dl>
+                <p id="result-note" class="hint">Hesaplamak için iki tutarı girin.</p>
+            </section>
+        </div>
+        <footer>
+            <p>Hesaplama, efektif stopaj oranının satış tutarı değişse de sabit kaldığını varsayar. Efektif oran, girilen stopaj tutarının 1.000'e bölünmesiyle bulunur. Satış tutarı = (net ihtiyaç + transfer ücreti) / (1 − efektif oran).</p>
+            <details>
+                <summary>Transfer tarifesi ve hesaplama hakkında</summary>
+                <p>10 Aralık 2026 tarihinde incelenen, 6 Ocak 2026 tarihli standart mobil tarifesi kullanılır. Tarife canlı olarak güncellenmez. Müşteriye özel ücret muafiyetleri ve indirimler hesaba katılmaz.</p>
+                <table>
+                    <caption>Tek transfer için %5 BSMV dahil ücretler</caption>
+                    <thead><tr><th scope="col">Gönderilecek tutar</th><th scope="col">Ücret</th></tr></thead>
+                    <tbody>
+                        <tr><td>0,01 TL – 8.300,00 TL</td><td>8,37 TL</td></tr>
+                        <tr><td>8.300,01 TL – 399.000,00 TL</td><td>16,76 TL</td></tr>
+                        <tr><td>399.000,00 TL üzeri</td><td>209,38 TL</td></tr>
+                    </tbody>
+                </table>
+                <p>Sıfır tutarda transfer ücreti hesaplanmaz. Satış tutarı yukarı, stopaj kesintisi en yakın kuruşa yuvarlanır; bu nedenle sonuç net ihtiyaçtan birkaç kuruş fazla olabilir.</p>
+                <p>Kaynaklar: <a href="https://www.garantibbva.com.tr/urun-ve-hizmet-ucretleri" target="_blank" rel="noopener noreferrer">Garanti BBVA ücret tarifesi</a>, <a href="https://www.garantibbva.com.tr/odemeler-ve-hizmetler/fast-kolay-adres" target="_blank" rel="noopener noreferrer">Garanti BBVA FAST</a> ve <a href="https://gib.gov.tr/mevzuat/kanun/445/ozelge/38953" target="_blank" rel="noopener noreferrer">Gelir İdaresi Başkanlığı (%5 BSMV)</a>.</p>
+            </details>
+        </footer>
+    </main>
+</body>
+</html>
