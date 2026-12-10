@@ -2,7 +2,6 @@ const netInput = document.getElementById('net-amount');
 const withholdingInput = document.getElementById('withholding');
 const transferInput = document.getElementById('include-transfer');
 const error = document.getElementById('error');
-const note = document.getElementById('result-note');
 const outputIds = ['sale-amount', 'effective-rate', 'tax-amount', 'transfer-fee', 'total-deductions', 'result-net'];
 const integerFormat = new Intl.NumberFormat('tr-TR');
 const percentFormat = new Intl.NumberFormat('tr-TR', { style: 'percent', minimumFractionDigits: 2, maximumFractionDigits: 3 });
@@ -38,11 +37,10 @@ function updateResults() {
     const invalidWithholding = withholdingInput.value.trim() !== '' && (withholding === null || withholding >= 100000n);
     netInput.setAttribute('aria-invalid', String(invalidNet));
     withholdingInput.setAttribute('aria-invalid', String(invalidWithholding));
-    error.textContent = invalidNet ? 'Net tutarı sıfır veya pozitif bir tutar olarak, örneğin 10.000,00 biçiminde girin.' : invalidWithholding ? '1.000 TL için stopaj tutarını 0,00 TL ile 999,99 TL arasında girin.' : '';
+    error.textContent = invalidNet ? 'Geçerli bir net tutar girin (ör. 10.000,00).' : invalidWithholding ? 'Stopaj tutarı 0,00 TL ile 999,99 TL arasında olmalıdır.' : '';
 
     if (net === null || withholding === null || invalidWithholding) {
         outputIds.forEach(id => { document.getElementById(id).textContent = '—'; });
-        note.textContent = error.textContent ? 'Sonuç için girilen tutarları düzeltin.' : 'Hesaplamak için iki tutarı girin.';
         return;
     }
 
@@ -55,7 +53,6 @@ function updateResults() {
     const resultNet = sale - deductions;
     const values = [money(sale), percentFormat.format(Number(withholding) / 100000), money(tax), money(fee), money(deductions), money(resultNet)];
     outputIds.forEach((id, index) => { document.getElementById(id).textContent = values[index]; });
-    note.textContent = resultNet > net ? `Yukarı yuvarlama nedeniyle net ihtiyaçtan ${money(resultNet - net)} fazla kalır.` : 'Kesintiler sonrası net ihtiyaç karşılanır.';
 }
 
 [netInput, withholdingInput].forEach(input => {

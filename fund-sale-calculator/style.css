@@ -3,9 +3,8 @@ body { margin: 0; background: #1e1e1e; color: #f0f0f0; font-family: -apple-syste
 .container { max-width: 1040px; margin: 0 auto; padding: 36px 20px; }
 a { color: #66afe9; text-underline-offset: 3px; }
 .back-link { font-size: 0.9rem; }
-header { margin: 24px 0 28px; }
+.container > h1 { margin: 24px 0 28px; }
 h1 { margin: 0 0 8px; font-size: clamp(1.6rem, 4vw, 2rem); line-height: 1.25; }
-header p { margin: 0; color: #bcbcbc; }
 .calculator { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #444; border-radius: 12px; overflow: hidden; }
 .inputs, .results { padding: 28px; min-width: 0; }
 .inputs { background: #2d2d2d; }
@@ -14,8 +13,7 @@ header p { margin: 0; color: #bcbcbc; }
 input::placeholder { color: #999; }
 input[aria-invalid="true"] { border-color: #ffaaa3; }
 :focus-visible { outline: 2px solid #66afe9; outline-offset: 4px; }
-.hint, footer { color: #bcbcbc; font-size: 0.875rem; }
-.hint { margin: 0 0 18px; }
+.assumption { margin-top: 16px; color: #bcbcbc; font-size: 0.875rem; }
 .inputs .transfer-option { display: flex; align-items: center; gap: 10px; margin-top: 26px; cursor: pointer; }
 .transfer-option input { width: 20px; height: 20px; margin: 0; accent-color: #66afe9; flex-shrink: 0; }
 .error { color: #ffaaa3; margin: 0; font-size: 0.875rem; }
@@ -29,13 +27,6 @@ dt small { display: block; }
 dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; min-width: 0; }
 .net-result { font-weight: 600; }
 .net-result dt { color: #f0f0f0; }
-footer { margin-top: 24px; }
-footer p { max-width: 85ch; }
-summary { color: #66afe9; cursor: pointer; }
-table { width: 100%; max-width: 600px; border-collapse: collapse; margin: 20px 0; }
-caption { text-align: left; margin-bottom: 8px; }
-th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #444; }
-th:last-child, td:last-child { text-align: right; white-space: nowrap; }
 @media (max-width: 700px) {
     .calculator { grid-template-columns: 1fr; }
     .inputs, .results { padding: 22px 18px; }
